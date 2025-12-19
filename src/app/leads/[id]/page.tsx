@@ -136,8 +136,8 @@ export default function LeadDetailsPage({
                     <Calendar className="h-4 w-4 mt-0.5 text-muted-foreground" />
                     <div><p className="font-medium">Next Follow-up:</p> {lead.nextFollowUpAt ? format(new Date(lead.nextFollowUpAt), 'MMM d, yyyy') : 'Not scheduled'}</div>
                 </div>
-                <div className="flex items-start gap-3"><ShieldAlert className="h-4 w-4 mt-0.5 text-muted-foreground" /><p><span className="font-medium">Risk Score:</span></p> <RiskScoreIndicator score={lead.riskScore}/></div>
-                <div className="flex items-start gap-3"><Users className="h-4 w-4 mt-0.5 text-muted-foreground" /><p><span className="font-medium">Competitors:</span> {lead.competitorsInvolved ? <Badge variant="destructive">Involved</Badge> : <Badge className="bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200">None</Badge>}</p></div>
+                <div className="flex items-start gap-3"><ShieldAlert className="h-4 w-4 mt-0.5 text-muted-foreground" /><div><span className="font-medium">Risk Score:</span> <RiskScoreIndicator score={lead.riskScore}/></div></div>
+                <div className="flex items-start gap-3"><Users className="h-4 w-4 mt-0.5 text-muted-foreground" /><div><span className="font-medium">Competitors:</span> {lead.competitorsInvolved ? <Badge variant="destructive">Involved</Badge> : <Badge className="bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200">None</Badge>}</div></div>
                 {lead.delayReason && <div className="flex items-start gap-3 md:col-span-2"><Info className="h-4 w-4 mt-0.5 text-muted-foreground" /><p><span className="font-medium">Delay Reason:</span> {lead.delayReason}</p></div>}
             </CardContent>
           </Card>
