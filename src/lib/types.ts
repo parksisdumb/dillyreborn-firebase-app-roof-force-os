@@ -1,5 +1,6 @@
 
 
+
 export type Account = {
   id: string;
   name: string;
@@ -48,6 +49,11 @@ export type ContactWithAccount = Contact & {
     accountName: string;
 };
 
+export type PropertyContact = {
+  contactId: string;
+  role: 'Primary' | 'Secondary';
+}
+
 export type Property = {
   id: string;
   propertyName: string;
@@ -67,6 +73,7 @@ export type Property = {
   knownLeaks: boolean;
   maintenanceProgram: 'Yes' | 'No';
   inspectionFrequency?: 'Annually' | 'Semi-Annually' | 'Quarterly';
+  assignedContacts?: PropertyContact[];
 };
 
 

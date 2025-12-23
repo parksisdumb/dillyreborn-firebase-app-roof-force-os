@@ -19,6 +19,10 @@ export const properties: Property[] = [
     knownLeaks: true,
     maintenanceProgram: 'Yes',
     inspectionFrequency: 'Semi-Annually',
+    assignedContacts: [
+      { contactId: 'con_1', role: 'Primary' },
+      { contactId: 'con_4', role: 'Secondary' },
+    ]
   },
   { 
     id: 'prop_2', 
@@ -37,6 +41,9 @@ export const properties: Property[] = [
     estimatedRemainingLife: 0,
     knownLeaks: true,
     maintenanceProgram: 'No',
+    assignedContacts: [
+      { contactId: 'con_2', role: 'Primary' },
+    ]
   },
   { 
     id: 'prop_3', 
@@ -56,6 +63,9 @@ export const properties: Property[] = [
     knownLeaks: false,
     maintenanceProgram: 'Yes',
     inspectionFrequency: 'Annually',
+    assignedContacts: [
+      { contactId: 'con_3', role: 'Primary' },
+    ]
   },
   { 
     id: 'prop_4', 
@@ -75,5 +85,8 @@ export const properties: Property[] = [
     knownLeaks: false,
     maintenanceProgram: 'Yes',
     inspectionFrequency: 'Quarterly',
+    assignedContacts: [
+      { contactId: 'con_1', role: 'Primary' },
+    ]
   },
 ];

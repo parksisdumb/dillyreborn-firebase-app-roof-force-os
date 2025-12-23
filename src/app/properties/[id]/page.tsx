@@ -1,12 +1,12 @@
 import { MainLayout } from '@/components/layout/main-layout';
-import { accounts, properties } from '@/lib/data';
+import { accounts, properties, contacts } from '@/lib/data';
 import { notFound } from 'next/navigation';
 import { PropertyHeader } from '@/components/properties/property-header';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Calendar, Construction, Hand, Home, Layers, Ruler, Thermometer, User, Warehouse, Hourglass } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
-
+import { PropertyContacts } from '@/components/properties/property-contacts';
 
 export default function PropertyDetailsPage({
   params,
@@ -20,6 +20,14 @@ export default function PropertyDetailsPage({
   }
 
   const account = accounts.find((acc) => acc.id === property.accountId);
+
+  const assignedContacts = (property.assignedContacts || []).map(link => {
+    const contact = contacts.find(c => c.id === link.contactId);
+    return {
+      ...contact,
+      assignmentRole: link.role
+    }
+  }).filter(Boolean);
 
   return (
     <MainLayout>
@@ -90,10 +98,10 @@ export default function PropertyDetailsPage({
             </div>
              <Card className="lg:col-span-3">
               <CardHeader>
-                <CardTitle>Building Details</CardTitle>
+                <CardTitle>Building & Contact Details</CardTitle>
               </CardHeader>
               <CardContent className="grid grid-cols-1 gap-6 text-sm md:grid-cols-3">
-                <div className="flex items-start gap-4">
+                 <div className="flex items-start gap-4">
                   <Warehouse className="mt-1 h-5 w-5 text-muted-foreground" />
                   <div>
                     <p className="text-muted-foreground">Property Type</p>
@@ -123,6 +131,12 @@ export default function PropertyDetailsPage({
                     </div>
                     </div>
                  )}
+                 <div className='md:col-span-3 -mx-6 -mb-6'>
+                    <Separator/>
+                    <div className="p-6">
+                        <PropertyContacts contacts={assignedContacts as any} />
+                    </div>
+                 </div>
               </CardContent>
             </Card>
         </div>
