@@ -14,6 +14,7 @@ import { Badge } from '../ui/badge';
 import { KpiCard } from '../dashboard/kpi-card';
 import { accounts } from '@/lib/data';
 import Link from 'next/link';
+import { EditLeadForm } from './edit-lead-form';
 
 const getStatusBadge = (status: Lead['status']) => {
     switch (status) {
@@ -39,10 +40,16 @@ const getStatusBadge = (status: Lead['status']) => {
   };
 
 export function LeadHeader({ lead }: { lead: Lead }) {
+  const [isEditDialogOpen, setIsEditDialogOpen] = React.useState(false);
   const account = accounts.find(acc => acc.id === lead.accountId);
 
   return (
     <>
+      <EditLeadForm
+        lead={lead}
+        isOpen={isEditDialogOpen}
+        onOpenChange={setIsEditDialogOpen}
+      />
       <Card>
         <CardHeader className="flex flex-row items-start justify-between">
           <div>
@@ -57,7 +64,7 @@ export function LeadHeader({ lead }: { lead: Lead }) {
                 </CardDescription>
             )}
           </div>
-          <Button variant="outline">
+          <Button variant="outline" onClick={() => setIsEditDialogOpen(true)}>
             <Pencil className="mr-2 h-4 w-4" />
             Edit Opportunity
           </Button>
