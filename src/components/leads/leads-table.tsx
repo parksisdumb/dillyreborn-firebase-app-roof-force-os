@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import {
   ArrowUpDown,
   ChevronDown,
@@ -94,6 +95,7 @@ export const columns: ColumnDef<Lead>[] = [
     header: 'Account',
     cell: ({ row }) => {
         const account = accounts.find(acc => acc.id === row.original.accountId);
+        if (!row.original.accountId || !account) return 'N/A';
         return (
             <Link href={`/accounts/${row.original.accountId}`} className="hover:underline">
                 {account?.name}
@@ -158,6 +160,7 @@ export const columns: ColumnDef<Lead>[] = [
 ];
 
 export function LeadsTable({ leads }: { leads: Lead[] }) {
+  const router = useRouter();
   const [sorting, setSorting] = React.useState<SortingState>([]);
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>([]);
   const [columnVisibility, setColumnVisibility] = React.useState<VisibilityState>({});
@@ -213,7 +216,7 @@ export function LeadsTable({ leads }: { leads: Lead[] }) {
                       column.toggleVisibility(!!value)
                     }
                   >
-                    {column.id}
+                    {column.id === 'opportunityName' ? 'Opportunity' : column.id === 'accountId' ? 'Account' : column.id === 'estimatedValue' ? 'Value' : column.id}
                   </DropdownMenuCheckboxItem>
                 );
               })}
@@ -246,6 +249,8 @@ export function LeadsTable({ leads }: { leads: Lead[] }) {
                 <TableRow
                   key={row.id}
                   data-state={row.getIsSelected() && 'selected'}
+                  onClick={() => router.push(`/leads/${row.original.id}`)}
+                  className="cursor-pointer"
                 >
                   {row.getVisibleCells().map((cell) => (
                     <TableCell key={cell.id} onClick={(e) => {
